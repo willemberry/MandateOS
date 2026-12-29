@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, createContext, useContext } from "react";
+import { LPContext } from "./lib/lpContext";
+import { useState, useEffect, useRef } from "react";
 import { supabase } from "./lib/supabase";
 import { USE_MARKETPLACE_DEMO, USE_CAL_BOOKING_EXPERIENCE, CAL_BOOKING_URL, CAL_BOOKING_EMBED_URL } from "./constants";
 import { C_ORIGINAL, C_NEW, C } from "./tokens";
@@ -26,10 +27,7 @@ const API_BASE = "";
 /* ════════════════════════════════════════════
    LP DATABASE CONTEXT — live from Supabase
    ════════════════════════════════════════════ */
-const LPContext = createContext({ lps: [], loading: true });
-function useLPs() {
-  return useContext(LPContext);
-}
+
 
 /** Map a Supabase lp_profiles_capitalos row → the shape the fit engine expects */
 function mapSupabaseLP(row) {
@@ -1643,176 +1641,7 @@ const LP_DATABASE_STATIC = [
 // live Supabase data. All component reads via useLPs() hook get the live array.
 let LP_DATABASE = LP_DATABASE_STATIC;
 
-const GP_DATABASE = [
-  {
-    id: 1,
-    name: "Meridian Ventures Fund III",
-    strategy: "Venture Capital",
-    sectors: ["Technology", "Healthcare"],
-    checkSize: "$5-25M",
-    geography: "North America",
-    fundSize: "$150M",
-    stage: "Fund III",
-    moic: "2.1x",
-    irr: "28.4%",
-    team: 4,
-    deploying: true,
-  },
-  {
-    id: 2,
-    name: "Horizon Growth Partners II",
-    strategy: "Growth Equity",
-    sectors: ["Technology", "Fintech"],
-    checkSize: "$15-40M",
-    geography: "North America",
-    fundSize: "$320M",
-    stage: "Fund II",
-    moic: "1.9x",
-    irr: "24.1%",
-    team: 6,
-    deploying: true,
-  },
-  {
-    id: 3,
-    name: "Atlas Credit Partners IV",
-    strategy: "Credit",
-    sectors: ["Infrastructure", "Real Estate"],
-    checkSize: "$20-60M",
-    geography: "Europe",
-    fundSize: "$500M",
-    stage: "Fund IV",
-    moic: "1.5x",
-    irr: "14.2%",
-    team: 8,
-    deploying: true,
-  },
-  {
-    id: 4,
-    name: "Terra Real Assets I",
-    strategy: "Real Estate",
-    sectors: ["Real Estate", "Infrastructure"],
-    checkSize: "$10-30M",
-    geography: "North America",
-    fundSize: "$200M",
-    stage: "Fund I",
-    moic: "1.8x",
-    irr: "18.6%",
-    team: 3,
-    deploying: true,
-  },
-  {
-    id: 5,
-    name: "Ironclad Buyout Fund V",
-    strategy: "Buyout",
-    sectors: ["Consumer", "Healthcare"],
-    checkSize: "$50-150M",
-    geography: "Global",
-    fundSize: "$1.2B",
-    stage: "Fund V",
-    moic: "2.4x",
-    irr: "22.0%",
-    team: 12,
-    deploying: false,
-  },
-  {
-    id: 6,
-    name: "Cascade Climate Fund I",
-    strategy: "Venture Capital",
-    sectors: ["Climate", "Energy"],
-    checkSize: "$3-12M",
-    geography: "North America",
-    fundSize: "$80M",
-    stage: "Fund I",
-    moic: "—",
-    irr: "—",
-    team: 3,
-    deploying: true,
-  },
-  {
-    id: 7,
-    name: "Nova Digital Ventures II",
-    strategy: "Venture Capital",
-    sectors: ["Technology", "Fintech", "Consumer"],
-    checkSize: "$2-10M",
-    geography: "North America",
-    fundSize: "$120M",
-    stage: "Fund II",
-    moic: "3.4x",
-    irr: "42.1%",
-    team: 4,
-    deploying: true,
-  },
-  {
-    id: 8,
-    name: "Sequoia Infra Partners III",
-    strategy: "Infrastructure",
-    sectors: ["Infrastructure", "Energy"],
-    checkSize: "$25-80M",
-    geography: "Global",
-    fundSize: "$600M",
-    stage: "Fund III",
-    moic: "1.7x",
-    irr: "15.8%",
-    team: 9,
-    deploying: true,
-  },
-  {
-    id: 9,
-    name: "Vertex Health Ventures I",
-    strategy: "Venture Capital",
-    sectors: ["Healthcare", "Education"],
-    checkSize: "$2-8M",
-    geography: "North America",
-    fundSize: "$95M",
-    stage: "Fund I",
-    moic: "—",
-    irr: "—",
-    team: 3,
-    deploying: true,
-  },
-  {
-    id: 10,
-    name: "BlackPine Growth IV",
-    strategy: "Growth Equity",
-    sectors: ["Technology", "Consumer"],
-    checkSize: "$20-60M",
-    geography: "North America",
-    fundSize: "$450M",
-    stage: "Fund IV",
-    moic: "2.3x",
-    irr: "26.5%",
-    team: 8,
-    deploying: true,
-  },
-  {
-    id: 11,
-    name: "Sahara Secondaries II",
-    strategy: "Secondaries",
-    sectors: ["Technology", "Healthcare"],
-    checkSize: "$15-50M",
-    geography: "Global",
-    fundSize: "$380M",
-    stage: "Fund II",
-    moic: "1.6x",
-    irr: "18.2%",
-    team: 5,
-    deploying: false,
-  },
-  {
-    id: 12,
-    name: "Greenfield Agri Fund I",
-    strategy: "Venture Capital",
-    sectors: ["Climate", "Consumer"],
-    checkSize: "$1-5M",
-    geography: "North America",
-    fundSize: "$55M",
-    stage: "Fund I",
-    moic: "—",
-    irr: "—",
-    team: 2,
-    deploying: true,
-  },
-];
+
 
 // computeFitScore, runFitEngine, getInitials, getScoreColor, getScoreLabel imported from ./lib/fitEngine and ./lib/helpers
 

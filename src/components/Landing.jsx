@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { GP_DATABASE } from "../lib/demoFunds";
+import { Fragment, useState, useEffect, useRef } from "react";
 import { C } from "../tokens";
 import { CAL_BOOKING_URL, CAL_BOOKING_EMBED_URL, USE_CAL_BOOKING_EXPERIENCE, USE_MARKETPLACE_DEMO } from "../constants";
-import { getInitials } from "../lib/helpers";
+import { getInitials, getScoreColor, lsGet, lsSet } from "../lib/helpers";
 import { FIT_WEIGHTS, computeFitScore, runFitEngine } from "../lib/fitEngine";
 import {
-  Reveal, LogoFull, LogoMark, Wrap, Btn, Pill, Mono, Dot, Card,
+  PIPELINE_DATA, PIPELINE_STAGES, Reveal, LogoFull, LogoMark, Wrap, Btn, Pill, Mono, Dot, Card,
   FInput, FSelect, FTags, Separator, SectionLabel, SectionTitle, StatBox, THead, TRow,
   SearchBar, NotesPopover, EmailSimModal, LPProfileModal, GPProfileModal, ShortlistPanel,
   showToast, ToastContainer, SkeletonCard,

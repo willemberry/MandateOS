@@ -1,8 +1,11 @@
+import { USE_MARKETPLACE_DEMO } from "../../constants";
+import { useLPs } from "../../lib/lpContext";
+import { runFitEngine, buildLpFitReason } from "../../lib/fitEngine";
 import { useState, useEffect, useRef } from "react";
 import { C } from "../../tokens";
 import { getScoreColor, getInitials, lsGet, lsSet, formatMoneyRange } from "../../lib/helpers";
 import { showToast, Btn, Pill, Card, Mono, Dot, FInput, FSelect, FTags, Separator, SectionLabel, SectionTitle, StatBox, THead, TRow, LPProfileModal, GPProfileModal, SkeletonCard } from "../ui";
-import { WorkspaceShell, NavItem, WorkspaceHeaderTitle } from "../WorkspaceShell";
+import { STAGE_COLORS, WorkspaceShell, NavItem, WorkspaceHeaderTitle } from "../WorkspaceShell";
 import { DemoLaunchBanner, MarketplaceLPDemoWorkspace } from "./Marketplace";
 import { ActivityFeed, EmptyState, NextBestActionCard, OnboardingChecklist, WorkflowBanner, GPWorkspace } from "./GP";
 import { DemoFit } from "../Landing";

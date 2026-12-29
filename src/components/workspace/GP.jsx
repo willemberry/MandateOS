@@ -1,9 +1,10 @@
+import { GP_DEMO_LP_UNIVERSE } from "./Marketplace";
 import { useState, useEffect, useRef } from "react";
 import { C } from "../../tokens";
 import { getScoreColor, getInitials, lsGet, lsSet, formatMoneyRange, scoreBucket } from "../../lib/helpers";
 import { standardizeFundSubmission, computeReadinessScore, buildGpMarketFeedback } from "../../lib/fitEngine";
 import { showToast, Btn, Pill, Card, Mono, Dot, FInput, FSelect, FTags, Separator, SectionLabel, SectionTitle, StatBox, THead, TRow, LPProfileModal, SkeletonCard } from "../ui";
-import { WorkspaceShell, NavItem, WorkspaceHeaderTitle } from "../WorkspaceShell";
+import { STAGE_COLORS, GP_PIPELINE_STAGES, WorkspaceShell, NavItem, WorkspaceHeaderTitle } from "../WorkspaceShell";
 
 export function NextBestActionCard({ title, body, cta, onClick, color = C.accent }) {
   return (

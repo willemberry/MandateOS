@@ -1,6 +1,7 @@
+import { supabase } from "../lib/supabase";
 import { useState, useEffect, useRef } from "react";
 import { C } from "../tokens";
-import { getScoreColor, getInitials } from "../lib/helpers";
+import { getScoreColor, getInitials, lsGet, lsSet } from "../lib/helpers";
 
 export function useReveal(threshold = 0.12) {
   const ref = useRef(null);
@@ -1893,8 +1894,8 @@ export function EmailSimModal({ lp, gp, onClose }) {
 /* ════════════════════════════════════════════
    PIPELINE VIEW
    ════════════════════════════════════════════ */
-const PIPELINE_STAGES = ["Sourced", "Contacted", "In DD", "Closed"];
-const PIPELINE_DATA = [
+export const PIPELINE_STAGES = ["Sourced", "Contacted", "In DD", "Closed"];
+export const PIPELINE_DATA = [
   { id: 1, name: "Pacific Endowment", stage: "In DD", score: 94 },
   { id: 2, name: "Sterling Partners", stage: "Contacted", score: 85 },
   { id: 3, name: "Great Lakes Pension", stage: "Sourced", score: 78 },

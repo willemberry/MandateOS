@@ -1,0 +1,23 @@
+name: Frontend checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npx --no-install eslint src --ext .js,.jsx --env browser,es6,node,jest --rule 'no-undef:error' --rule 'react/jsx-no-undef:error' --plugin react
+      - run: npm test -- --watchAll=false --runInBand
+      - run: npm run build
+        env:
+          REACT_APP_SUPABASE_URL: https://demo.invalid
+          REACT_APP_SUPABASE_ANON_KEY: local-test

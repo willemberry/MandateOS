@@ -145,3 +145,14 @@ export function buildGpMarketFeedback(pipeline, fitResults, standardized) {
       : "There is match potential, but the raise needs more reveal approvals before it becomes a real pipeline.",
   ];
 }
+
+export function buildLpFitReason(opp, mandate) {
+  const reasons = [];
+  if (mandate.strategies?.includes(opp.type)) reasons.push(opp.type);
+  if (mandate.geographies?.includes(opp.geo)) reasons.push(opp.geo);
+  const sectors = (opp.sectorFocus || "").split("/").map(s => s.trim());
+  const matches = sectors.filter(s => s && mandate.sectorPreferences?.includes(s));
+  if (matches.length) reasons.push(matches.join(", "));
+  if (opp.minTicketValue > mandate.checkMax) reasons.push("Minimum exceeds check limit");
+  return reasons.length ? reasons : ["Review mandate criteria"];
+}

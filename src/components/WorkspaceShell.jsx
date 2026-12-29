@@ -197,7 +197,7 @@ export function NavItem({ label, icon, active, onClick, badge }) {
    REAL WORKFLOW HELPERS
    ════════════════════════════════════════════════════════════════════════════ */
 
-const GP_PIPELINE_STAGES = [
+export const GP_PIPELINE_STAGES = [
   "Requested",
   "Reveal Pending",
   "Revealed",
@@ -223,7 +223,7 @@ const LP_OPPORTUNITY_STATES = [
 const REVEAL_STATUSES = ["Pending", "Approved", "Declined"];
 const DILIGENCE_STATUSES = ["Not Started", "Open", "Waiting", "Complete"];
 
-const STAGE_COLORS = {
+export const STAGE_COLORS = {
   Requested: C.accent,
   "Reveal Pending": C.amber,
   Revealed: C.teal,

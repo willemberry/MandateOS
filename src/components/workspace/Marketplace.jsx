@@ -11078,7 +11078,7 @@ function buildGpDemoLpUniverse(base = GP_FUND_I_LP_UNIVERSE) {
   });
 }
 
-const GP_DEMO_LP_UNIVERSE = buildGpDemoLpUniverse();
+export const GP_DEMO_LP_UNIVERSE = buildGpDemoLpUniverse();
 
 /* ════════════════════════════════════════════════════════════════════════════
    GP WORKSPACE — REAL WORKFLOW
